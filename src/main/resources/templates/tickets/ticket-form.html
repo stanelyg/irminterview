@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tickets</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+</head>
+<body>
+   <div class="container">
+       <form action="#" th:action="@{/tickets/save}"
+             th:object="${ticket}" method="POST">
+
+           <input type="text" th:field="*{details}"
+                  class="form-control mb-4 w-40" placeholder="Details">
+           <label for="categories">Category</label>
+           <select th:field="*{category.id}" id="categories" class="form-control mb-4 w-25">
+               <option value="">-- Select Category --</option>
+               <option th:each="cat : ${categories}"
+                       th:value="${cat.id}"
+                       th:text="${cat.name}">
+               </option>
+           </select>
+           <label for="priorities">Priority</label>
+           <select th:field="*{priority.id}" id="priorities" class="form-control mb-4 w-25">
+               <option value="">-- Select priority --</option>
+               <option th:each="pri : ${priorities}"
+                       th:value="${pri.id}"
+                       th:text="${pri.name}">
+               </option>
+           </select>
+<!--           <label for="statuses">Status</label>-->
+<!--           <select th:field="*{status.id}" id="statuses" class="form-control mb-4 w-25">-->
+<!--               <option value="">&#45;&#45; Select status &#45;&#45;</option>-->
+<!--               <option th:each="sts : ${statuses}"-->
+<!--                       th:value="${sts.id}"-->
+<!--                       th:text="${sts.name}">-->
+<!--               </option>-->
+<!--           </select>-->
+
+
+           <button type="submit" class="btn btn-info col-2">Save</button>
+
+       </form>
+
+   </div>
+
+</body>
+</html>
